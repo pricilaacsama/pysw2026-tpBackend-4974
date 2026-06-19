@@ -1,4 +1,5 @@
 const Socio = require('../models/socio.model');
+const { Op } = require('sequelize');
 const socioCtrl = {};
 
 //obtener todos los socios
@@ -158,5 +159,31 @@ socioCtrl.deleteSocio = async (req, res) => {
     }
 
 };
+
+
+//obtener todos los socios
+socioCtrl.buscarSocios = async (req, res) => {
+    try {
+        const socios = await Socio.findAll({
+            where:{
+                apellido:{
+                    [Op.iLike]: `%${req.query.apellido}%`
+                },
+                activo: req.query.activo
+            }
+        });
+        res.json(socios);
+
+    } catch (error) {
+        res.status(500).json({
+            status: '0',
+            msg: 'Error al obtener los socios.'
+        })
+    }
+};
+
+
+
+
 
 module.exports = socioCtrl;

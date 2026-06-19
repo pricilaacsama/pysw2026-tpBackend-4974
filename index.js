@@ -9,13 +9,13 @@ app.use(cors({ origin: 'http://localhost:4200' }));
 
 //cargamos swagger
 const swaggerUi = require('swagger-ui-express');
-const swaggerFile = require('../swagger_output.json');
+const swaggerFile = require('./swagger_output.json');
 
 //Cargamos el modulo de direccionamiento de rutas
 app.use('/api/socio', require('./src/routes/socio.route.js'));
-app.use('/api/transaccion'), require('./src/routes/transaccion.route.js')
-app.use('/api/empleado'), require('./src/routes/empleado.route.js')
-app.use('/api/publicacion'), require('./src/routes/publicacion.route.js')
+app.use('/api/transaccion', require('./src/routes/transaccion.route.js'));
+app.use('/api/empleado', require('./src/routes/empleado.route.js'));
+app.use('/api/publicacion', require('./src/routes/publicacion.route.js'));
 
 //ruta hacia la documentacion de swagger
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerFile));

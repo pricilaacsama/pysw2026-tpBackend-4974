@@ -6,6 +6,7 @@ const router = express.Router();
 const socioCtrl = require('./../controllers/socio.controller');
 
 //definimos las rutas para la gestion de socio
+router.get('/buscar', socioCtrl.buscarSocios)
 router.get('/', socioCtrl.getSocios);
 router.post('/', socioCtrl.createSocio);
 router.put('/', socioCtrl.editSocio);
